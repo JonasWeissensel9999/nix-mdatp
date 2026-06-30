@@ -1,6 +1,6 @@
 { self, pkgs }:
 
-pkgs.nixosTest {
+(pkgs.testers.nixosTest or pkgs.nixosTest) {
   name = "test-mdatp";
   nodes.machine = { config, pkgs, ... }: {
     imports = [
@@ -18,6 +18,6 @@ pkgs.nixosTest {
 
   testScript = ''
     machine.wait_for_unit("mdatp.service")
-    machine.succeed("mdatp version")
+    machine.wait_until_succeeds("mdatp version")
   '';
 }

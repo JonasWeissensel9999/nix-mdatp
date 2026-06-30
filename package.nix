@@ -14,7 +14,7 @@
   openssl,
   gcc,
   libcap,
-  pcre,
+  pcre2,
   acl,
   zlib,
   gzip,
@@ -36,7 +36,7 @@ let
     openssl
     gcc.cc.lib # Specifically for libatomic
     libcap
-    pcre
+    pcre2
     acl
     zlib
     fuse
