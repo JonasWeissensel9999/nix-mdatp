@@ -45,13 +45,16 @@ let
 in
 stdenv.mkDerivation rec {
   pname = "mdatp";
-  version = "101.25012.0000";
+  version = "101.26032.0000";
   src = fetchurl {
     url = "https://packages.microsoft.com/debian/12/prod/pool/main/m/${pname}/${pname}_${version}_amd64.deb";
-    hash = "sha256-EBnfz4z1t4jwGPKZIKTK1TFacV3UA3BAD1lS+ixs2TE=";
+    hash = "sha256-7F+a7LfkZGK8yGa3lfaqn5ynJIWxd3QWjlNznIyuf7M=";
   };
 
-  nativeBuildInputs = [ dpkg makeWrapper ];
+  nativeBuildInputs = [
+    dpkg
+    makeWrapper
+  ];
 
   installPhase = ''
     runHook preInstall
@@ -73,7 +76,12 @@ stdenv.mkDerivation rec {
       wrapProgram $executable \
         --set-default NIX_LD $(cat $NIX_CC/nix-support/dynamic-linker) \
         --prefix NIX_LD_LIBRARY_PATH : $out/lib:${libPath} \
-        --prefix PATH : ${lib.makeBinPath [ coreutils gnugrep ]} ;
+        --prefix PATH : ${
+          lib.makeBinPath [
+            coreutils
+            gnugrep
+          ]
+        } ;
     done
 
     runHook postInstall
@@ -81,10 +89,12 @@ stdenv.mkDerivation rec {
 
   dontPatchELF = true;
 
-  /*passthru = {
-    updateScript = ./update.sh;
-    tests = { inherit (nixosTests) intune; };
-  };*/
+  /*
+    passthru = {
+      updateScript = ./update.sh;
+      tests = { inherit (nixosTests) intune; };
+    };
+  */
 
   meta = with lib; {
     description = "Microsoft Defender Advanced Threat Protection for Endpoints";
