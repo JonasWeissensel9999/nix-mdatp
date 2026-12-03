@@ -45,10 +45,10 @@ let
 in
 stdenv.mkDerivation rec {
   pname = "mdatp";
-  version = "101.26062.0005";
+  version = "101.26102.0001";
   src = fetchurl {
     url = "https://packages.microsoft.com/debian/13/prod/pool/main/m/${pname}/${pname}_${version}_amd64.deb";
-    hash = "sha256-ZWigZg6bN+FAC/tx5YBDdWezD3PYr/bIlADIE917dXA=";
+    hash = "sha256-vS1OKy1xiccGIWX+KY5KmdIjGVyGm1FF1DmutuSgxW4=";
   };
 
   nativeBuildInputs = [
