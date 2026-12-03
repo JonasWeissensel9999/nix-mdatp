@@ -11,6 +11,7 @@
   curl,
   libseccomp,
   libuuid,
+  libmnl,
   openssl,
   gcc,
   libcap,
@@ -33,6 +34,7 @@ let
     curl
     libseccomp
     libuuid
+    libmnl
     openssl
     gcc.cc.lib # Specifically for libatomic
     libcap
